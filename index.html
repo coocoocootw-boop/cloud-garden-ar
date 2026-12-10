@@ -349,6 +349,82 @@ AFRAME.registerComponent("garden-animation",{
     });
     /* 播放所有 Blender 動畫 */
     const animations = model.animations || [];
+    // 柔光金箔材質
+
+const canvas = document.createElement("canvas");
+canvas.width = 256;
+canvas.height = 128;
+
+const ctx = canvas.getContext("2d");
+
+ctx.fillStyle = "#777777";
+ctx.fillRect(0,0,256,128);
+
+ctx.fillStyle = "#FFFFFF";
+ctx.fillRect(20,10,90,50);
+
+ctx.fillStyle = "#DDDDDD";
+ctx.fillRect(155,25,80,60);
+const goldEnv = new THREE.CanvasTexture(canvas);
+goldEnv.mapping = THREE.EquirectangularReflectionMapping;
+goldEnv.colorSpace = THREE.SRGBColorSpace;
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xD4AF37,
+  metalness: 0.95,
+  roughness: 0.32,
+  emissive: 0x000000,
+  envMap: goldEnv,
+  envMapIntensity: 1.8,
+  side: THREE.DoubleSide
+});
+
+model.traverse(node => {
+  if(node.isMesh && /^mesh_node/i.test(node.name)){
+    node.material = goldMaterial;
+  }
+});const goldEnv = new THREE.CanvasTexture(canvas);
+goldEnv.mapping = THREE.EquirectangularReflectionMapping;
+goldEnv.colorSpace = THREE.SRGBColorSpace;
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xD4AF37,
+  metalness: 0.95,
+  roughness: 0.32,
+  emissive: 0x000000,
+  envMap: goldEnv,
+  envMapIntensity: 1.8,
+  side: THREE.DoubleSide
+});
+
+model.traverse(node => {
+  if(node.isMesh && /^mesh_node/i.test(node.name)){
+    node.material = goldMaterial;
+  }
+});
+
+const goldEnv = new THREE.CanvasTexture(canvas);
+goldEnv.mapping = THREE.EquirectangularReflectionMapping;
+goldEnv.colorSpace = THREE.SRGBColorSpace;
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xD4AF37,
+  metalness: 0.95,
+  roughness: 0.32,
+  emissive: 0x000000,
+  envMap: goldEnv,
+  envMapIntensity: 1.8,
+  side: THREE.DoubleSide
+});
+
+model.traverse(node => {
+
+  if(node.isMesh && /^mesh_node/i.test(node.name)){
+    node.material = goldMaterial;
+  }
+
+});
+
     this.mixer = new THREE.AnimationMixer(model);
     animations.forEach(clip=>{
       this.mixer.clipAction(clip)
