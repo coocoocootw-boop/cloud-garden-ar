@@ -383,46 +383,6 @@ model.traverse(node => {
   if(node.isMesh && /^mesh_node/i.test(node.name)){
     node.material = goldMaterial;
   }
-});const goldEnv = new THREE.CanvasTexture(canvas);
-goldEnv.mapping = THREE.EquirectangularReflectionMapping;
-goldEnv.colorSpace = THREE.SRGBColorSpace;
-
-const goldMaterial = new THREE.MeshStandardMaterial({
-  color: 0xD4AF37,
-  metalness: 0.95,
-  roughness: 0.32,
-  emissive: 0x000000,
-  envMap: goldEnv,
-  envMapIntensity: 1.8,
-  side: THREE.DoubleSide
-});
-
-model.traverse(node => {
-  if(node.isMesh && /^mesh_node/i.test(node.name)){
-    node.material = goldMaterial;
-  }
-});
-
-const goldEnv = new THREE.CanvasTexture(canvas);
-goldEnv.mapping = THREE.EquirectangularReflectionMapping;
-goldEnv.colorSpace = THREE.SRGBColorSpace;
-
-const goldMaterial = new THREE.MeshStandardMaterial({
-  color: 0xD4AF37,
-  metalness: 0.95,
-  roughness: 0.32,
-  emissive: 0x000000,
-  envMap: goldEnv,
-  envMapIntensity: 1.8,
-  side: THREE.DoubleSide
-});
-
-model.traverse(node => {
-
-  if(node.isMesh && /^mesh_node/i.test(node.name)){
-    node.material = goldMaterial;
-  }
-
 });
 
     this.mixer = new THREE.AnimationMixer(model);
